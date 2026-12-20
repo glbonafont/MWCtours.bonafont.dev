@@ -63,15 +63,17 @@
   header{position:sticky;top:0;z-index:6;background:rgba(9,11,16,.55);border-bottom:1px solid var(--line);
     backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
     padding-top:env(safe-area-inset-top)}
-  header .wrap{display:flex;align-items:center;gap:10px;height:60px}
-  .avatar{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:block;transition:transform .15s ease}
-  .avatar:hover{transform:translateY(-2px)}
-  .avatar:active{transform:scale(.95)}
-  .avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 50%;border:1.5px solid rgba(255,255,255,.38)}
-  .avatar .wa{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#25D366;border:2px solid var(--bg);display:grid;place-items:center}
-  .avatar .wa svg{width:12px;height:12px;fill:#fff}
-  .brand{margin-right:auto;min-height:44px;padding:0;border:0;background:none;font-weight:700;font-size:17px;letter-spacing:-.02em}
-  .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.06)}
+  header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:10px;height:66px}
+  .guide{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px;padding:0;border:0;background:none;color:var(--ink);transition:transform .15s ease}
+  .guide:hover{transform:translateY(-1px)}
+  .guide:active{transform:scale(.96)}
+  .guide .ph{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);display:grid;place-items:center}
+  .guide .ph img{display:block;width:100%;height:100%;object-fit:cover}
+  .guide .ph img[hidden],.guide .ph svg[hidden]{display:none}
+  .guide .ph svg{width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
+  .guide small{font-size:9px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .brand{justify-self:start;min-height:44px;padding:0;border:0;background:none;font-weight:700;font-size:17px;letter-spacing:-.02em}
+  .lang{justify-self:end;display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.06)}
   .lang button{min-width:40px;min-height:40px;border:0;border-radius:99px;background:none;font-size:13px;font-weight:600;letter-spacing:.04em;
     color:var(--muted);transition:background-color .2s,color .2s}
   .lang button[aria-pressed=true]{background:rgba(255,255,255,.18);color:var(--ink)}
@@ -285,6 +287,84 @@
   .voice .cap[aria-expanded=true]{display:block;max-height:30vh;overflow-y:auto}
   .voice .icon{flex:none;width:44px;height:44px}
 
+  /* home: un solo botón enorme, de cristal líquido */
+  .home{min-height:calc(100dvh - 276px - env(safe-area-inset-bottom) - env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+  .home>*{animation:none}
+  .mag{--d:min(80vw,54dvh,380px);position:relative;width:var(--d);height:var(--d)}
+  .mag::before{content:'';position:absolute;left:14%;right:14%;bottom:-8%;height:11%;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);filter:blur(12px);animation:ground 5s ease-in-out infinite}
+  @keyframes ground{50%{transform:scale(.9);opacity:.75}}
+  .start{position:absolute;inset:0;padding:0;border:0;border-radius:50%;background:none;color:#0A0C12;
+    translate:var(--mx,0px) var(--my,0px);transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    animation:pop 1s cubic-bezier(.2,.9,.2,1.12) .1s backwards}
+  .start:focus-visible{outline:3px solid var(--ink);outline-offset:10px}
+  @keyframes pop{from{opacity:0;scale:.55;filter:blur(14px)}}
+  .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;
+    background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.2),rgba(255,255,255,.02) 72%);
+    backdrop-filter:blur(16px) saturate(190%);-webkit-backdrop-filter:blur(16px) saturate(190%);
+    box-shadow:inset 0 3px 2px rgba(255,255,255,.8),inset 0 -4px 10px rgba(255,255,255,.3),inset 0 -36px 70px rgba(0,0,0,.26),
+      0 48px 90px -12px color-mix(in srgb,var(--glow) 58%,transparent),0 12px 28px rgba(0,0,0,.42);
+    animation:breathe 5s ease-in-out infinite;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+  @keyframes breathe{50%{transform:scale(1.025)}}
+  .start:hover .disc{transform:scale(1.04);animation-play-state:paused}
+  .start:active .disc{transform:scale(.95)}
+  /* capas: manchas de color que flotan (abajo), degradado cónico semitransparente que gira, velo, brillo del puntero y reflejos */
+  .blobs{position:absolute;inset:0;translate:calc(var(--mx,0px)*-.4) calc(var(--my,0px)*-.4)}
+  .blobs i{position:absolute;border-radius:50%;filter:blur(26px);mix-blend-mode:screen;animation:orbit 11s ease-in-out infinite alternate}
+  .blobs i:nth-child(1){width:56%;height:56%;left:6%;top:12%;background:#FF2E7E}
+  .blobs i:nth-child(2){width:50%;height:50%;right:4%;bottom:10%;background:#FFD400;animation-delay:-4s}
+  .blobs i:nth-child(3){width:46%;height:46%;left:30%;bottom:-6%;background:#00E5B0;animation-delay:-8s}
+  @keyframes orbit{to{transform:translate3d(18%,-14%,0) scale(1.15)}}
+  .spin{position:absolute;left:-25%;top:-25%;width:150%;height:150%;border-radius:50%}
+  .spin.a{background:conic-gradient(from 0deg,#FF2E7E,#FF8A00,#FFD400,#9BFF3A,#00E5B0,#22B8FF,#00E5B0,#9BFF3A,#FFD400,#FF8A00,#FF2E7E);
+    opacity:.96;animation:spin 16s linear infinite}
+  .spin.b{background:radial-gradient(20% 20% at 50% 50%,rgba(255,255,255,.55),transparent 80%),radial-gradient(38% 38% at 30% 30%,rgba(255,255,255,.7),transparent 70%),radial-gradient(46% 46% at 74% 72%,rgba(255,212,0,.75),transparent 70%);
+    mix-blend-mode:soft-light;animation:spin 24s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .gloss{position:absolute;inset:0;border-radius:50%;mix-blend-mode:overlay;
+    background:radial-gradient(circle at var(--hx,32%) var(--hy,24%),rgba(255,255,255,.65),transparent 46%)}
+  .disc::before{content:'';position:absolute;z-index:3;left:10%;right:10%;top:2.5%;height:46%;pointer-events:none;opacity:.6;
+    border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 80%,transparent)}
+  .disc::after{content:'';position:absolute;z-index:3;left:24%;right:24%;bottom:5%;height:22%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,255,255,.42),transparent)}
+  .rim{position:absolute;inset:0;z-index:4;border-radius:50%;padding:2.5px;pointer-events:none;
+    background:conic-gradient(from 200deg,rgba(255,255,255,.95),rgba(255,255,255,.08) 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.06) 72%,rgba(255,255,255,.95));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);pointer-events:none;animation:ring 4.4s cubic-bezier(.2,.6,.3,1) infinite}
+  .ring.r2{animation-delay:-2.2s}
+  .start:hover .ring{animation-duration:2.2s}
+  @keyframes ring{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.3);opacity:0}}
+  .label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,3vw,14px);padding:0 14%;pointer-events:none;
+    font-size:clamp(24px,7.4vw,32px);font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;text-wrap:balance;
+    color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.3);
+    translate:calc(var(--mx,0px)*.5) calc(var(--my,0px)*.5)}
+  .pin{width:clamp(44px,15vw,62px);height:auto;fill:none;stroke:rgba(255,255,255,.85);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.28));animation:lock 2.6s ease-in-out infinite}
+  @keyframes lock{50%{transform:scale(.88)}}   /* el visor «se ajusta», como un GPS que fija posición */
+  .note{max-width:30ch;font-size:16px;line-height:1.45}
+  #burst{position:fixed;z-index:40;display:none;border-radius:50%;pointer-events:none;transform-origin:center;will-change:transform,opacity}
+  #burst .disc{animation:none;box-shadow:none;transition:none;background:#10131B;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+  /* ventanas centradas: elegir guía y ficha del guía */
+  dialog.center{margin:auto;width:calc(100% - 32px);max-width:420px;border-radius:26px;border-bottom:1px solid rgba(255,255,255,.16)}
+  .gopts{display:grid;gap:10px}
+  .gopt{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:10px 14px;text-align:left;border-radius:var(--r);
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);transition:transform .15s,border-color .2s,background-color .2s}
+  .gopt:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1)}
+  .gopt:active{transform:scale(.99)}
+  .gopt img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.35)}
+  .gopt b{display:block;font-size:17px;letter-spacing:-.01em}
+  .gopt small{display:block;font-size:14px;color:var(--muted)}
+  .ginfo{text-align:center;margin-bottom:18px}
+  .ginfo img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4);margin-bottom:12px}
+  .ginfo h2{font-size:24px;margin:0 0 2px}
+  .ginfo p{margin:0}
+  .wa-btn{background:#25D366;color:#0B0D12;box-shadow:0 8px 28px rgba(37,211,102,.3);text-decoration:none;padding:0 16px;font-size:15px;white-space:nowrap}
+  .wa-btn svg{width:22px;height:22px;fill:currentColor}
+  #giChange{display:block;margin:6px auto 10px}
+
   /* escáner QR */
   #scan{position:fixed;inset:0;z-index:20;background:#000;display:none;flex-direction:column}
   #scan.on{display:flex}
@@ -308,11 +388,14 @@
 
 <header>
   <div class="wrap">
-    <a class="avatar" id="wa" href="https://wa.me/34626692782" target="_blank" rel="noopener noreferrer" data-i18n-aria="wa_label">
-      <img src="avatar.jpg" alt="" width="40" height="40" fetchpriority="high" decoding="async">
-      <span class="wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-    </a>
     <button class="brand" type="button" translate="no" data-act="home" data-i18n="brand">MWC Tours</button>
+    <button class="guide" id="guideBtn" type="button" aria-haspopup="dialog">
+      <span class="ph">
+        <img id="guideImg" alt="" width="38" height="38" hidden>
+        <svg id="guidePh" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </span>
+      <small data-i18n="guide_label"></small>
+    </button>
     <div class="lang" role="group" data-i18n-aria="lang_label">
       <button type="button" data-lang="es" aria-label="Español">ES</button>
       <button type="button" data-lang="ca" aria-label="Català">CA</button>
@@ -346,6 +429,7 @@
 </main>
 
 <div id="wipe" aria-hidden="true"></div>
+<div id="burst" aria-hidden="true"></div>
 
 <div class="bar">
   <div class="wrap">
@@ -362,6 +446,26 @@
     <button class="btn full" id="hereBtn" type="button" data-i18n="here"></button>
   </div>
 </div>
+
+<dialog id="guidePick" class="center" aria-labelledby="gpTitle">
+  <h2 id="gpTitle" data-i18n="gp_title"></h2>
+  <p class="sub" data-i18n="gp_sub"></p>
+  <div class="gopts" id="gpList"></div>
+</dialog>
+
+<dialog id="guideInfo" class="center" aria-labelledby="giName">
+  <div class="ginfo">
+    <img id="giPhoto" alt="" width="112" height="112">
+    <h2 id="giName" translate="no"></h2>
+    <p id="giRole" translate="no"></p>
+  </div>
+  <a class="btn wa-btn full" id="giWa" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span data-i18n="gi_wa"></span>
+  </a>
+  <button class="link" type="button" id="giChange" data-i18n="gi_change"></button>
+  <button class="btn ghost full" type="button" id="giClose" data-i18n="close"></button>
+</dialog>
 
 <dialog id="sheet" aria-labelledby="sheetTitle">
   <h2 id="sheetTitle" data-i18n="sheet_title"></h2>
@@ -383,7 +487,10 @@
 const I18N = {
  es:{
   pageTitle:'MWC Tours · Accenture', brand:'MWC Tours',
-  wa_label:'Escríbeme por WhatsApp (se abre en una pestaña nueva)', wa_text:'Hola, te escribo desde los MWC Tours de Accenture.',
+  guide_label:'Tu guía', guide_open:'Tu guía: {name}. Ver contacto',
+  gp_title:'¿Cuál es tu guía?', gp_sub:'Elige a la persona que te acompaña en el recorrido.',
+  gi_wa:'Enviar mensaje por WhatsApp', gi_change:'Cambiar de guía',
+  wa_msg:'Hola {name}, he participado en el MWC Tour de Accenture y quiero comentarte que…',
   lang_label:'Idioma', snd_label:'Sonido al cambiar de punto',
   chip_off:'GPS apagado', chip_blocked:'Bloqueado', chip_none:'Sin señal', chip_search:'Buscando…',
   here:'Estoy aquí',
@@ -391,7 +498,8 @@ const I18N = {
   home_h1:'Te damos la bienvenida a los MWC Tours de Accenture',
   home_lead:'Una experiencia de 1 hora para descubrir las novedades de este año bajo la perspectiva del negocio digital y su impacto en las diferentes industrias.',
   fact1_n:'1\u00A0h', fact1_l:'de experiencia', fact2_l:'puntos', fact3_n:'ES·CA·EN', fact3_l:'idiomas',
-  home_cta:'Empezar recorrido',
+  home_cta:'Empezar tour',
+  home_note:'Al activar tu ubicación, la app te indicará qué ver en cada sitio según dónde estés.',
   home_hint:'Activa la ubicación y el contenido cambia solo en cada punto. Una flecha te guía hasta el punto exacto.',
   home_manual:'Elegir punto a mano',
   stop_lead:'Descubre las novedades de este punto del recorrido.',
@@ -400,7 +508,7 @@ const I18N = {
   unsup_step:'Sin GPS', unsup_h:'Ubicación no disponible', unsup_lead:'Este navegador no ofrece geolocalización.', unsup_body:'Usa «Estoy aquí» para elegir tu punto.',
   err_step:'Sin señal', err_h:'No se obtiene posición', err_lead_denied:'Permiso de ubicación denegado.', err_lead:'El GPS no responde.',
   err_body:'Elige tu punto con «Estoy aquí».', err_body_denied:'Permítela en los ajustes del sitio o elige tu punto con «Estoy aquí».', retry:'Reintentar',
-  seek_step:'Buscando señal', seek_h:'Afinando la posición', seek_lead:'Se necesita ±{acc}\u00A0m para fijar tu punto.',
+  seek_step:'Buscando señal', seek_h:'Localizando…', seek_lead:'Un momento: estamos obteniendo tu posición.',
   seek_body:'Sal a cielo abierto y espera unos segundos. Si no mejora, usa «Estoy aquí».',
   out_step:'Fuera de recorrido', out_h:'Estás lejos de los puntos', out_lead:'El más cercano es {name}.',
   out_body:'El contenido aparece al acercarte a menos de {enter}\u00A0m. Sigue la flecha.',
@@ -424,7 +532,10 @@ const I18N = {
  },
  ca:{
   pageTitle:'MWC Tours · Accenture', brand:'MWC Tours',
-  wa_label:'Escriu-me per WhatsApp (s’obre en una pestanya nova)', wa_text:'Hola, t’escric des dels MWC Tours d’Accenture.',
+  guide_label:'El teu guia', guide_open:'El teu guia: {name}. Veure contacte',
+  gp_title:'Quin és el teu guia?', gp_sub:'Tria la persona que t’acompanya en el recorregut.',
+  gi_wa:'Envia un missatge per WhatsApp', gi_change:'Canvia de guia',
+  wa_msg:'Hola {name}, he participat al MWC Tour d’Accenture i vull comentar-te que…',
   lang_label:'Idioma', snd_label:'So en canviar de punt',
   chip_off:'GPS apagat', chip_blocked:'Bloquejat', chip_none:'Sense senyal', chip_search:'Cercant…',
   here:'Sóc aquí',
@@ -432,7 +543,8 @@ const I18N = {
   home_h1:'Et donem la benvinguda als MWC Tours d’Accenture',
   home_lead:'Una experiència d’1 hora per descobrir les novetats d’aquest any des de la perspectiva del negoci digital i el seu impacte en les diferents indústries.',
   fact1_n:'1\u00A0h', fact1_l:'d’experiència', fact2_l:'punts', fact3_n:'ES·CA·EN', fact3_l:'idiomes',
-  home_cta:'Comença el recorregut',
+  home_cta:'Comença el tour',
+  home_note:'En activar la teva ubicació, l’app t’indicarà què veure a cada lloc segons on siguis.',
   home_hint:'Activa la ubicació i el contingut canvia sol a cada punt. Una fletxa et guia fins al punt exacte.',
   home_manual:'Tria el punt a mà',
   stop_lead:'Descobreix les novetats d’aquest punt del recorregut.',
@@ -441,7 +553,7 @@ const I18N = {
   unsup_step:'Sense GPS', unsup_h:'Ubicació no disponible', unsup_lead:'Aquest navegador no ofereix geolocalització.', unsup_body:'Fes servir «Sóc aquí» per triar el teu punt.',
   err_step:'Sense senyal', err_h:'No s’obté la posició', err_lead_denied:'Permís d’ubicació denegat.', err_lead:'El GPS no respon.',
   err_body:'Tria el teu punt amb «Sóc aquí».', err_body_denied:'Permet-la als ajustos del lloc o tria el teu punt amb «Sóc aquí».', retry:'Torna-ho a provar',
-  seek_step:'Cercant senyal', seek_h:'Afinant la posició', seek_lead:'Cal ±{acc}\u00A0m per fixar el teu punt.',
+  seek_step:'Cercant senyal', seek_h:'Localitzant…', seek_lead:'Un moment: estem obtenint la teva posició.',
   seek_body:'Surt a cel obert i espera uns segons. Si no millora, fes servir «Sóc aquí».',
   out_step:'Fora del recorregut', out_h:'Ets lluny dels punts', out_lead:'El més proper és {name}.',
   out_body:'El contingut apareix en apropar-te a menys de {enter}\u00A0m. Segueix la fletxa.',
@@ -465,7 +577,10 @@ const I18N = {
  },
  en:{
   pageTitle:'MWC Tours · Accenture', brand:'MWC Tours',
-  wa_label:'Message me on WhatsApp (opens in a new tab)', wa_text:'Hi, I’m writing from Accenture’s MWC Tours.',
+  guide_label:'Your Guide', guide_open:'Your guide: {name}. View contact',
+  gp_title:'Who Is Your Guide?', gp_sub:'Choose the person walking you through the tour.',
+  gi_wa:'Send a WhatsApp Message', gi_change:'Change Guide',
+  wa_msg:'Hi {name}, I took part in Accenture’s MWC Tour and I’d like to tell you that…',
   lang_label:'Language', snd_label:'Sound when the stop changes',
   chip_off:'GPS off', chip_blocked:'Blocked', chip_none:'No signal', chip_search:'Searching…',
   here:'I’m Here',
@@ -474,6 +589,7 @@ const I18N = {
   home_lead:'A 1-hour experience to discover this year’s highlights through the lens of digital business and its impact across industries.',
   fact1_n:'1\u00A0h', fact1_l:'experience', fact2_l:'stops', fact3_n:'ES·CA·EN', fact3_l:'languages',
   home_cta:'Start the Tour',
+  home_note:'Turn on your location and the app will tell you what to see at each spot, based on where you are.',
   home_hint:'Turn on location and the content changes by itself at every stop. An arrow guides you to the exact spot.',
   home_manual:'Pick a Stop Manually',
   stop_lead:'Discover what’s new at this stop of the tour.',
@@ -482,7 +598,7 @@ const I18N = {
   unsup_step:'No GPS', unsup_h:'Location Unavailable', unsup_lead:'This browser doesn’t offer geolocation.', unsup_body:'Use “I’m here” to pick your stop.',
   err_step:'No signal', err_h:'Can’t Get Your Position', err_lead_denied:'Location permission denied.', err_lead:'The GPS isn’t responding.',
   err_body:'Pick your stop with “I’m here”.', err_body_denied:'Allow it in the site settings or pick your stop with “I’m here”.', retry:'Try Again',
-  seek_step:'Looking for signal', seek_h:'Refining Your Position', seek_lead:'We need ±{acc}\u00A0m to pin down your stop.',
+  seek_step:'Looking for signal', seek_h:'Locating…', seek_lead:'One moment: we’re getting your position.',
   seek_body:'Step out into the open and wait a few seconds. If it doesn’t improve, use “I’m here”.',
   out_step:'Off the route', out_h:'You’re Far From the Stops', out_lead:'The nearest is {name}.',
   out_body:'The content appears when you get within {enter}\u00A0m. Follow the arrow.',
@@ -571,14 +687,9 @@ const LOGOS = {
    Ajustables por URL: ?acc=15&enter=15&exit=25&debug              */
 const Q = new URLSearchParams(location.search);
 const CFG = {
-  accMax:  +Q.get('acc')   || 15,   // m: lecturas peores se descartan
-  enter:   +Q.get('enter') || 15,   // m: distancia máxima para "estar" en un punto
-  exit:    +Q.get('exit')  || 25,   // m: histéresis, para salir hace falta pasar de aquí
-  margin:  0,                       // m: 0 = siempre manda el punto más cercano
-  confirm: 1,                       // lecturas que confirman el cambio (1 = inmediato)
-  windowMs: 3000,                   // ventana de suavizado
-  weakAfterMs: 12000,               // sin lectura buena en este tiempo = señal insuficiente
-  here: 4                           // m: a menos de esto, "estás en el punto"
+  accMax:  +Q.get('acc') || 15,   // m: solo colorea el indicador de precisión; no filtra lecturas ni bloquea el contenido
+  windowMs: 3000,                 // ventana de suavizado
+  here: 4                         // m: a menos de esto, «estás en el punto»
 };
 const DEBUG = Q.has('debug');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
@@ -614,36 +725,19 @@ function bearing(a,b){
 function feed(fix){
   S.lastFix = fix;
   if (fix.spd > .7 && fix.hdg != null && !isNaN(fix.hdg)) gpsHdg = fix.hdg;
-  if (fix.acc <= CFG.accMax){ S.samples.push(fix); S.lastGoodAt = fix.t; }
+  S.samples.push(fix); S.lastGoodAt = fix.t;   // se aceptan todas las lecturas: la precisión solo pesa en el promedio
   S.samples = S.samples.filter(s => fix.t - s.t <= CFG.windowMs);
 
   if (S.samples.length){
     let w=0, la=0, lo=0;
-    for (const s of S.samples){ const k=Math.pow(.5,(fix.t-s.t)/1000)/(s.acc*s.acc); w+=k; la+=s.lat*k; lo+=s.lon*k; }
+    for (const s of S.samples){ const k=Math.pow(.5,(fix.t-s.t)/1000)/Math.max(s.acc*s.acc,1); w+=k; la+=s.lat*k; lo+=s.lon*k; }
     S.smooth = {lat:la/w, lon:lo/w};
     S.dists = POIS.map(p => ({id:p.id, d:dist(S.smooth,p)})).sort((a,b)=>a.d-b.d);
     if (!S.manual) evaluate();
   }
   update();
 }
-function evaluate(){
-  const [near] = S.dists;
-  if (!S.current){
-    if (near.d <= CFG.enter) S.current = near.id;
-    return;
-  }
-  const dc = S.dists.find(x => x.id === S.current).d;
-  if (near.id !== S.current && near.d + CFG.margin < dc){
-    if (S.pending?.id === near.id) S.pending.n++; else S.pending = {id:near.id, n:1};
-    if (S.pending.n >= CFG.confirm){ S.current = near.id; S.pending = null; }
-  } else {
-    S.pending = null;
-    if (dc > CFG.exit && near.d > CFG.enter) S.current = null;
-  }
-}
-function weak(){
-  return !S.samples.length || Date.now() - S.lastGoodAt > CFG.weakAfterMs;
-}
+function evaluate(){ S.current = S.dists[0].id; }   // siempre el punto más cercano, sin umbral de distancia ni de precisión
 
 /* ───────────────────────── Geolocalización ───────────────────────── */
 let watchId = null, wake = null;
@@ -666,7 +760,7 @@ document.addEventListener('visibilitychange', () => {
 function buzz(){ try{ navigator.vibrate?.(40); }catch(e){} }
 
 /* ───────────────────────── Brújula y flecha ───────────────────────── */
-let heading = null, gpsHdg = null, arrowAngle = 0, compassOn = false;
+let heading = null, gpsHdg = null, arrowAngle = 0, compassOn = false, compassAsked = false;
 function compassHeading(alpha,beta,gamma){
   const r = Math.PI/180, x = (beta||0)*r, y = (gamma||0)*r, z = alpha*r;
   const cY=Math.cos(y), cZ=Math.cos(z), sX=Math.sin(x), sY=Math.sin(y), sZ=Math.sin(z);
@@ -683,7 +777,8 @@ function onOrient(e){
   updateArrow();
 }
 async function enableCompass(){
-  if (compassOn) return;
+  if (compassOn || compassAsked) return;
+  compassAsked = true;
   try{
     if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission){
       if (await DeviceOrientationEvent.requestPermission() !== 'granted') return;
@@ -754,7 +849,7 @@ function applyStatic(){
   document.title = t('pageTitle');
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
-  $('#wa').href = 'https://wa.me/34626692782?text=' + encodeURIComponent(t('wa_text'));
+  updateGuideUI();
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
 }
 function setLang(l){
@@ -776,10 +871,9 @@ function viewKey(){
   if (S.manual) return 'poi:' + S.manual + ':m';
   if (S.error === 'unsupported') return 'unsupported';
   if (!S.watching) return 'home';
-  if (S.current && !S.error) return 'poi:' + S.current;
+  if (S.current) return 'poi:' + S.current;
   if (S.error) return 'err:' + S.error;
-  if (weak()) return 'seek';
-  return 'outside';
+  return 'seek';
 }
 
 function carouselHTML(p){
@@ -851,19 +945,81 @@ function poiView(id, manual){
     </div>`;
 }
 function homeView(){
-  return `<div class="view">
-    <p class="eyebrow">${esc(t('home_eyebrow'))}</p>
-    <h1>${esc(t('home_h1'))}</h1>
-    <p class="lead">${esc(t('home_lead'))}</p>
-    <ul class="facts glass">
-      <li><b>${esc(t('fact1_n'))}</b><span>${esc(t('fact1_l'))}</span></li>
-      <li><b>${POIS.length}</b><span>${esc(t('fact2_l'))}</span></li>
-      <li><b>${esc(t('fact3_n'))}</b><span>${esc(t('fact3_l'))}</span></li>
-    </ul>
-    <p><button class="btn" type="button" data-act="begin">${esc(t('home_cta'))}</button></p>
-    <p class="hint">${esc(t('home_hint'))}</p>
-    <button class="link" type="button" data-act="manual">${esc(t('home_manual'))}</button>
+  return `<div class="home">
+    <h1 class="sr">${esc(t('home_h1'))}</h1>
+    <div class="mag" id="mag">
+      <button class="start" id="startBtn" type="button" data-act="begin">
+        <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
+        <span class="disc" aria-hidden="true"><span class="blobs"><i></i><i></i><i></i></span><i class="spin a"></i><i class="spin b"></i><i class="gloss"></i><i class="rim"></i></span>
+        <span class="label">
+          <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 2.8v5.4M12 15.8v5.4M2.8 12h5.4M15.8 12h5.4"/></svg>
+          <span>${esc(t('home_cta'))}</span>
+        </span>
+      </button>
+    </div>
+    <p class="note">${esc(t('home_note'))}</p>
   </div>`;
+}
+
+/* Botón magnético: el botón se inclina hacia el puntero (o el dedo) cuando está cerca, con muelle,
+   la etiqueta se mueve la mitad y el brillo sigue al puntero. El centro se mide una vez, no en cada movimiento. */
+let magAbort = null;
+function initHome(){
+  magAbort?.abort();
+  const btn = $('#startBtn'); if (!btn) return;
+  magAbort = new AbortController();
+  const sig = { signal: magAbort.signal };
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0, cx = 0, cy = 0, rad = 1;
+  const measure = () => {
+    const r = btn.getBoundingClientRect();
+    cx = r.left + r.width/2 - x; cy = r.top + r.height/2 - y; rad = r.width/2;
+  };
+  const tick = () => {
+    x += (tx - x) * .16; y += (ty - y) * .16;
+    btn.style.setProperty('--mx', x.toFixed(1) + 'px'); btn.style.setProperty('--my', y.toFixed(1) + 'px');
+    btn.style.setProperty('--rx', (-y / rad * 16).toFixed(2) + 'deg'); btn.style.setProperty('--ry', (x / rad * 16).toFixed(2) + 'deg');   // inclinación 3D
+    raf = (Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1) ? requestAnimationFrame(tick) : 0;
+  };
+  const push = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const rest = () => { tx = ty = 0; push(); };
+  measure();
+  btn.addEventListener('animationend', measure, { once:true, signal:magAbort.signal });
+  addEventListener('resize', measure, sig);
+  addEventListener('scroll', measure, { signal:magAbort.signal, passive:true });
+  if (REDUCED.matches) return;
+  addEventListener('pointermove', e => {
+    const dx = e.clientX - cx, dy = e.clientY - cy;
+    if (Math.hypot(dx, dy) < rad * 1.7){
+      tx = dx * .3; ty = dy * .3;
+      btn.style.setProperty('--hx', Math.max(8, Math.min(92, 50 + dx / rad * 34)) + '%');
+      btn.style.setProperty('--hy', Math.max(8, Math.min(92, 50 + dy / rad * 34)) + '%');
+    } else { tx = ty = 0; }
+    push();
+  }, { signal:magAbort.signal, passive:true });
+  addEventListener('pointerup', rest, sig);
+  addEventListener('pointercancel', rest, sig);
+  document.documentElement.addEventListener('pointerleave', rest, sig);
+}
+
+/* Al pulsar: el disco se clona y crece hasta cubrir la pantalla; a mitad se cambia la vista por debajo
+   y el color se disuelve para descubrirla. La brújula pide permiso aquí, dentro del gesto. */
+function launchStart(btn){
+  const disc = btn.querySelector('.disc'), burst = $('#burst');
+  if (REDUCED.matches || !disc){ begin(); return; }
+  unlockAudio(); enableCompass();
+  const r = disc.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+  burst.replaceChildren(disc.cloneNode(true));
+  Object.assign(burst.style, { display:'block', left:r.left + 'px', top:r.top + 'px', width:r.width + 'px', height:r.height + 'px',
+    transition:'none', transform:'scale(1)', opacity:'1' });
+  void burst.offsetWidth;
+  burst.style.transition = 'transform .9s cubic-bezier(.7,0,.2,1), opacity .55s ease .9s';
+  burst.style.transform = `scale(${(far * 2.15) / r.width})`;
+  burst.style.opacity = '0';
+  btn.style.visibility = 'hidden';
+  setTimeout(begin, 640);
+  setTimeout(() => { burst.style.display = 'none'; burst.replaceChildren(); }, 1600);
 }
 
 /* Al pasar de un punto a otro: onda de color + sonido + vibración, y el contenido cambia a mitad. */
@@ -906,18 +1062,11 @@ function build(key){
         <p class="lead">${esc(denied ? t('err_lead_denied') : t('err_lead'))}</p>
         <p>${esc(denied ? t('err_body_denied') : t('err_body'))}</p>
         <p style="margin-top:28px"><button class="btn" type="button" data-act="start">${esc(t('retry'))}</button></p></div>`;
-    } else if (key === 'seek'){
-      html = `<div class="view"><p class="step">${esc(t('seek_step'))}</p>
-        <p class="big" id="seekAcc">—</p>
-        <div class="meter" aria-hidden="true"><b id="seekBar"></b></div>
-        <h1 style="font-size:32px;margin:20px 0 12px">${esc(t('seek_h'))}</h1>
-        <p class="lead">${esc(t('seek_lead',{acc:CFG.accMax}))}</p>
-        <p>${esc(t('seek_body'))}</p></div>`;
     } else {
-      html = `<div class="view"><p class="step">${esc(t('out_step'))}</p><h1>${esc(t('out_h'))}</h1>
-        <p class="lead">${esc(t('out_lead',{name:'§'})).replace('§','<b id="nearName"></b>')}</p>
-        <p>${esc(t('out_body',{enter:CFG.enter}))}</p>
-        ${navHTML()}</div>`;
+      html = `<div class="view"><p class="step">${esc(t('seek_step'))}</p>
+        <h1>${esc(t('seek_h'))}</h1>
+        <p class="lead">${esc(t('seek_lead'))}</p>
+        <p>${esc(t('seek_body'))}</p></div>`;
     }
   }
   const stage = $('#stage'), hadFocus = stage.contains(document.activeElement);
@@ -926,6 +1075,7 @@ function build(key){
   $('#announce').textContent = h1 ? h1.textContent : '';   // avisa a lectores de pantalla del cambio de vista
   if (hadFocus && h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }   // el foco no se pierde al repintar
   initCarousel();
+  initHome();
   clearTimeout(envTimer);
   if (shown) envTimer = setTimeout(() => fillEnv(shown), 700);   // espera: no consulta si solo se pasa de largo
   if (shown && (shown !== V.shown || lang !== V.lang)){
@@ -957,12 +1107,6 @@ function update(){
     txt.textContent = '±' + (a < 10 ? a.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}) : Math.round(a)) + '\u00A0m';
   } else { chip.dataset.q = 'weak'; txt.textContent = t('chip_search'); }
 
-  const sa = $('#seekAcc');
-  if (sa){
-    const a = S.lastFix?.acc;
-    sa.textContent = a ? '±' + (a < 10 ? a.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}) : Math.round(a)) + '\u00A0m' : '—';
-    $('#seekBar').style.transform = 'scaleX(' + (a ? Math.max(.06, Math.min(1, CFG.accMax / a)) : 0) + ')';
-  }
   updateArrow();
   if (DEBUG) renderDebug();
   render(false);
@@ -1252,6 +1396,56 @@ $('#vpause').addEventListener('click', () => {
 });
 $('#vo').setAttribute('aria-pressed', String(!V.on));
 
+/* ───────────────────────── Guía del tour ─────────────────────────
+   Edita aquí nombres, cargos, fotos y teléfonos (solo cifras, con prefijo de país, sin «+»).
+   Si un guía no tiene teléfono, WhatsApp se abre para que se elija el contacto. */
+const GUIDES = [
+  { id:'guillem', name:'Guillem Bonafont',  first:'Guillem', role:'Senior Manager', photo:'assets/guias/guillem.jpg', phone:'34626692782' },
+  { id:'juan',    name:'Juan Llaneza',      first:'Juan',    role:'Director',       photo:'assets/guias/juan.jpg',    phone:'358408207558' },
+  { id:'pol',     name:'Pol Puigdomenech',  first:'Pol',     role:'Manager',        photo:'assets/guias/pol.jpg',     phone:'34695056343' }
+];
+let guide = null;
+try{ guide = GUIDES.find(g => g.id === sessionStorage.getItem('mwc-guide')) || null; }catch(e){}   // se pregunta al iniciar cada sesión
+const gpDlg = $('#guidePick'), giDlg = $('#guideInfo');
+
+function updateGuideUI(){
+  const img = $('#guideImg'), ph = $('#guidePh'), btn = $('#guideBtn');
+  if (guide){
+    img.src = guide.photo; img.hidden = false; ph.hidden = true;
+    btn.setAttribute('aria-label', t('guide_open', {name:guide.name}));
+  } else {
+    img.hidden = true; ph.hidden = false;
+    btn.setAttribute('aria-label', t('gp_title'));
+  }
+}
+function openGuidePick(){
+  $('#gpList').innerHTML = GUIDES.map(g =>
+    `<button class="gopt" type="button" data-guide="${g.id}"><img src="${esc(g.photo)}" alt="" width="64" height="64">`
+    + `<span><b translate="no">${esc(g.name)}</b><small translate="no">${esc(g.role)}</small></span></button>`).join('');
+  if (!gpDlg.open) gpDlg.showModal();
+}
+function selectGuide(id){
+  guide = GUIDES.find(g => g.id === id) || guide;
+  try{ sessionStorage.setItem('mwc-guide', guide.id); }catch(e){}
+  updateGuideUI(); gpDlg.close();
+}
+function openGuideInfo(){
+  if (!guide) return openGuidePick();
+  $('#giPhoto').src = guide.photo;
+  $('#giName').textContent = guide.name; $('#giRole').textContent = guide.role;
+  const num = (guide.phone || '').replace(/\D/g, '');
+  $('#giWa').href = `https://wa.me/${num}?text=` + encodeURIComponent(t('wa_msg', {name:guide.first}));
+  giDlg.showModal();
+}
+gpDlg.addEventListener('cancel', e => { if (!guide) e.preventDefault(); });   // al iniciar hay que elegir guía
+gpDlg.addEventListener('click', e => { if (e.target === gpDlg && guide) gpDlg.close(); });
+giDlg.addEventListener('click', e => { if (e.target === giDlg) giDlg.close(); });
+$('#gpList').addEventListener('click', e => { const b = e.target.closest('[data-guide]'); if (b) selectGuide(b.dataset.guide); });
+$('#guideBtn').addEventListener('click', openGuideInfo);
+$('#giClose').addEventListener('click', () => giDlg.close());
+$('#giChange').addEventListener('click', () => { giDlg.close(); openGuidePick(); });
+function initGuide(){ updateGuideUI(); if (!guide) openGuidePick(); }
+
 /* ───────────────────────── Estoy aquí / QR ───────────────────────── */
 const sheet = $('#sheet');
 function openSheet(){
@@ -1319,7 +1513,7 @@ document.addEventListener('click', e => {
   if (el.dataset.pick) pick(el.dataset.pick);
   else if (el.dataset.act === 'start') start();
   else if (el.dataset.act === 'auto') auto();
-  else if (el.dataset.act === 'begin') begin();
+  else if (el.dataset.act === 'begin') launchStart(el);
   else if (el.dataset.act === 'manual') openSheet();
   else if (el.dataset.act === 'home'){ S.home = true; render(true); }
   else if (el.dataset.act === 'scan') scan();
@@ -1369,6 +1563,7 @@ if (DEBUG){
 applyStatic();
 fromUrl();
 render(true);
+initGuide();
 </script>
 </body>
 </html>
